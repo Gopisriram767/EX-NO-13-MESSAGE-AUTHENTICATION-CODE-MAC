@@ -26,10 +26,44 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 
 ## Program:
 
+```
 
+#include <stdio.h>
+#include <string.h>
+
+unsigned long mac(char *k, char *m) {
+    unsigned long h = 5381;
+    for (int i = 0; k[i]; i++) h = ((h << 5) + h) + k[i];
+    for (int i = 0; m[i]; i++) h = ((h << 5) + h) + m[i];
+    return h;
+}
+
+int main() {
+    char k[50], m[100], rm[100];
+    printf("Enter key: ");
+    scanf("%s", k);
+    printf("Enter message: ");
+    scanf("%s", m);
+
+    unsigned long m1 = mac(k, m);
+    printf("Generated MAC: %lx\n", m1);
+
+    printf("Enter received message: ");
+    scanf("%s", rm);
+
+    if (m1 == mac(k, rm))
+        printf("Status: Authentic\n");
+    else
+        printf("Status: Tampered\n");
+
+    return 0;
+}
+
+```
 
 ## Output:
 
+![alt text](image.png)
 
 ## Result:
 The program is executed successfully.
